@@ -1,24 +1,39 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from 'react';
+import axios from 'axios';
+import Button from 'react-bootstrap/Button';
 
 function App() {
+   const[ Inputvalue ,setInputvalue]= useState("");
+   const[ response ,setResponse]= useState({});
+
+  function handleChange(event){
+    console.log(event,"<<<<<<<<<<======");
+    
+    setInputvalue(event.target.value)
+  }
+
+   function handleClick() {
+     axios.get(`https://api.github.com/users/${Inputvalue}`).then((response) => {
+        console.log(response ,"<<>>>>>>>>>>>>>>>====");
+      
+      setResponse(()=>response.data);
+    });
+  }
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <>
+    <p>{Inputvalue}</p>
+    
+    <div>
+      <input type='text' value={Inputvalue} onChange={handleChange} placeholder='Enter Your Username'/> <br/><br/>
+
+      <Button variant="success" onClick={handleClick}>Search</Button>
+<br/><br/>
+      {response.avatar_url && (
+        <img src={response.avatar_url} />)}
+
     </div>
+
+    </>
   );
 }
 
